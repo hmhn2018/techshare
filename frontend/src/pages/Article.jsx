@@ -5,6 +5,71 @@ import { useAuth } from '../contexts/AuthContext';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
+const markdownComponents = {
+  h1: ({ children }) => (
+    <h2 style={{ fontSize: '22px', margin: '24px 0 12px', color: '#111827' }}>
+      {children}
+    </h2>
+  ),
+  h2: ({ children }) => (
+    <h3 style={{ fontSize: '19px', margin: '20px 0 10px', color: '#111827' }}>
+      {children}
+    </h3>
+  ),
+  h3: ({ children }) => (
+    <h4 style={{ fontSize: '16px', margin: '18px 0 8px', color: '#111827' }}>
+      {children}
+    </h4>
+  ),
+  p: ({ children }) => <p style={{ margin: '0 0 14px' }}>{children}</p>,
+  ul: ({ children }) => (
+    <ul style={{ margin: '0 0 14px', paddingLeft: '24px' }}>{children}</ul>
+  ),
+  ol: ({ children }) => (
+    <ol style={{ margin: '0 0 14px', paddingLeft: '24px' }}>{children}</ol>
+  ),
+  blockquote: ({ children }) => (
+    <blockquote
+      style={{
+        margin: '0 0 14px',
+        padding: '8px 16px',
+        borderLeft: '4px solid #d1d5db',
+        backgroundColor: '#f9fafb',
+        color: '#374151',
+      }}
+    >
+      {children}
+    </blockquote>
+  ),
+  pre: ({ children }) => (
+    <pre
+      style={{
+        margin: '0 0 14px',
+        padding: '14px',
+        borderRadius: '8px',
+        backgroundColor: '#111827',
+        color: '#f9fafb',
+        overflowX: 'auto',
+        fontSize: '14px',
+      }}
+    >
+      {children}
+    </pre>
+  ),
+  code: ({ children }) => (
+    <code
+      style={{
+        backgroundColor: '#f3f4f6',
+        padding: '2px 6px',
+        borderRadius: '4px',
+        fontSize: '0.92em',
+      }}
+    >
+      {children}
+    </code>
+  ),
+};
+
 export default function Article() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -86,7 +151,10 @@ export default function Article() {
       }}
     >
       <div style={{ marginBottom: '16px' }}>
-        <Link to="/" style={{ fontSize: '14px', color: '#2563eb', textDecoration: 'none' }}>
+        <Link
+          to="/"
+          style={{ fontSize: '14px', color: '#2563eb', textDecoration: 'none' }}
+        >
           ← 記事一覧へ戻る
         </Link>
       </div>
@@ -135,7 +203,9 @@ export default function Article() {
       )}
 
       <div style={{ lineHeight: 1.75, color: '#1f2937' }}>
-        <ReactMarkdown>{article.content || ''}</ReactMarkdown>
+        <ReactMarkdown components={markdownComponents}>
+          {article.content || ''}
+        </ReactMarkdown>
       </div>
     </article>
   );

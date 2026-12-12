@@ -13,7 +13,14 @@
       "content": "Tailwind CSSを使えばHTML内でスタイルが完結します。",
       "author": "Front Engineer",
       "createdAt": "2026-05-15"
+    },
+    {
+      "title": "テスト",
+      "content": "## てすと\n\n- マークダウン反映\n- マークダウン反映\n- マークダウン反映\n- マークダウン反映\n",
+      "author": "Tech Taro",
+      "createdAt": "2026-12-12",
+      "id": "JYe5IC_Y_tU"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
-
