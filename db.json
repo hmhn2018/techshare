@@ -1,0 +1,19 @@
+{
+  "articles": [
+    {
+      "id": "1",
+      "title": "React Hooksの完全理解",
+      "content": "## useStateとは\n状態を管理するためのフックです。",
+      "author": "Tech Taro",
+      "createdAt": "2026-05-14"
+    },
+    {
+      "id": "2",
+      "title": "Tailwind CSSで爆速コーディング",
+      "content": "Tailwind CSSを使えばHTML内でスタイルが完結します。",
+      "author": "Front Engineer",
+      "createdAt": "2026-05-15"
+    }
+  ]
+}
+
