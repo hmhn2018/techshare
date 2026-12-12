@@ -4,6 +4,21 @@ import { useSearch } from '../hooks/useSearch';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
+function stripMarkdown(text = '') {
+  return text
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)(.*?)\1/g, '$2')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/^\s*\d+\.\s+/gm, '')
+    .replace(/^\s*>\s+/gm, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\n+/g, ' ')
+    .trim();
+}
+
 export default function Home() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -92,8 +107,18 @@ export default function Home() {
               投稿者: {article.author || 'Tech Taro'}
               {article.createdAt ? ` / 作成日: ${article.createdAt}` : ''}
             </p>
-            <p style={{ margin: 0, fontSize: '14px', color: '#374151' }}>
-              {article.content}
+            <p
+              style={{
+                margin: 0,
+                fontSize: '14px',
+                color: '#374151',
+                overflow: 'hidden',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+              }}
+            >
+              {stripMarkdown(article.content)}
             </p>
           </Link>
         ))}
