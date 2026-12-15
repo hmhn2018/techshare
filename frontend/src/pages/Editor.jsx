@@ -72,7 +72,7 @@ const markdownComponents = {
 export default function Editor() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user, login } = useAuth();
+  const { user } = useAuth();
 
   const isEditMode = Boolean(id);
 
@@ -83,7 +83,13 @@ export default function Editor() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!isEditMode) return;
+    if (!user) {
+      navigate('/', { replace: true });
+    }
+  }, [user, navigate]);
+
+  useEffect(() => {
+    if (!isEditMode || !user) return;
 
     let ignore = false;
 
@@ -115,7 +121,7 @@ export default function Editor() {
     return () => {
       ignore = true;
     };
-  }, [id, isEditMode]);
+  }, [id, isEditMode, user]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -171,38 +177,7 @@ export default function Editor() {
   };
 
   if (!user) {
-    return (
-      <div
-        style={{
-          backgroundColor: '#ffffff',
-          border: '1px solid #e5e7eb',
-          borderRadius: '10px',
-          padding: '24px',
-        }}
-      >
-        <p style={{ margin: '0 0 16px' }}>
-          記事の作成・編集を行うにはログインが必要です。
-        </p>
-        <button
-          type="button"
-          onClick={login}
-          style={{
-            backgroundColor: '#111827',
-            color: '#ffffff',
-            padding: '8px 16px',
-            borderRadius: '6px',
-            border: 'none',
-            cursor: 'pointer',
-            marginRight: '12px',
-          }}
-        >
-          ログイン
-        </button>
-        <Link to="/" style={{ color: '#2563eb' }}>
-          一覧へ戻る
-        </Link>
-      </div>
-    );
+    return null;
   }
 
   if (loading) return <p>読み込み中...</p>;
