@@ -49,7 +49,7 @@ React + Vite と `json-server` を用いた技術記事共有アプリケーシ�
 
 1. リポジトリのクローンと移動
 
-   `git clone https://github.com/hmrhn2018/techshare.git<br>
+   `git clone https://github.com/hmrhn2018/techshare.git
    cd Techshare`
 
 2. バックエンド（`json-server`）の起動（`techshare` ディレクトリ）
