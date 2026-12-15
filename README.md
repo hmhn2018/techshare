@@ -49,14 +49,15 @@ React + Vite と `json-server` を用いた技術記事共有アプリケーシ�
 
 1. リポジトリのクローンと移動
 
-   `git clone https://github.com/hmrhn2018/techshare.git
-   cd Techshare`
+   `git clone https://github.com/hmrhn2018/techshare.git`
 
-2. バックエンド（`json-server`）の起動（`techshare` ディレクトリ）
+   `cd Techshare`
+
+2. バックエンド（json-server）の起動（techshare ディレクトリ）
 
    `npx json-server --watch db.json --host 0.0.0.0 --port 3000`
 
-3. フロントエンドの起動（別ターミナルで `frontend` ディレクトリへ移動）
+3. フロントエンドの起動（別ターミナルで frontend ディレクトリへ移動）
 
    `cd frontend`
 
@@ -64,4 +65,4 @@ React + Vite と `json-server` を用いた技術記事共有アプリケーシ�
 
    `npm run dev`
 
-   ※ `.env` に `VITE_API_URL=http://localhost:3000` を設定したうえで、ブラウザで表示されるローカル URL（例: `http://localhost:5173`）にアクセスしてください。
+   ※ .envに `VITE_API_URL=http://localhost:3000` を設定したうえで、ブラウザで表示されるローカル URL（例: `http://localhost:5173`）にアクセスしてください。
