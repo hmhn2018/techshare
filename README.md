@@ -1,7 +1,6 @@
 # TechShare
 
-React + Vite と `json-server` を用いた
-技術記事共有アプリケーションです。
+React + Vite と `json-server` を用いた技術記事共有アプリケーションです。
 
 記事の一覧表示やキーワード検索、Markdown形式での
 記事作成・編集・削除、ログイン状態に応じた画面制御を行えます。
@@ -44,6 +43,24 @@ React + Vite と `json-server` を用いた
 * バックエンドAPI（Render）：[https://techshare-5nsd.onrender.com](https://www.google.com/search?q=https://techshare-5nsd.onrender.com)
 * 要件定義メモ：`docs/requirements.md`
 
----
+## ローカルでの起動手順
 
-箇条書きのあいだに空行を1行ずつ入れているので、GitHub 上でも詰まりすぎず適度な余白ができるはずです。もし「箇条書きのあいだの空行はなしにして、セクション間だけ空けたい」といった細かい好みがあれば、そこもすぐ調整できますよ！
+1. リポジトリのクローンと移動（リポジトリ名に合わせて `cd` を変更してください）
+
+   `git clone https://github.com/hmrhn2018/techshare.git`
+
+   `cd techshare`
+
+2. バックエンド（`json-server`）の起動（`techshare` ディレクトリ）
+
+   `npx json-server --watch db.json --host 0.0.0.0 --port 3000`
+
+3. フロントエンドの起動（別ターミナルで `frontend` ディレクトリへ移動）
+
+   `cd frontend`
+
+   `npm install`
+
+   `npm run dev`
+
+   ※ `.env` に `VITE_API_URL=http://localhost:3000` を設定したうえで、ブラウザで表示されるローカル URL（例: `http://localhost:5173`）にアクセスしてください。
