@@ -40,16 +40,17 @@ React + Vite と `json-server` を用いた技術記事共有アプリケーシ�
 ## デモURL
 
 * フロントエンド（Vercel）：[https://techshare-five.vercel.app](https://techshare-five.vercel.app)
+
 * バックエンドAPI（Render）：[https://techshare-5nsd.onrender.com](https://www.google.com/search?q=https://techshare-5nsd.onrender.com)
+
 * 要件定義メモ：`docs/requirements.md`
 
 ## ローカルでの起動手順
 
-1. リポジトリのクローンと移動（リポジトリ名に合わせて `cd` を変更してください）
+1. リポジトリのクローンと移動
 
-   `git clone https://github.com/hmrhn2018/techshare.git`
-
-   `cd techshare`
+   `git clone https://github.com/hmrhn2018/techshare.git<br>
+   cd Techshare`
 
 2. バックエンド（`json-server`）の起動（`techshare` ディレクトリ）
 
