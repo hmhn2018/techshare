@@ -41,7 +41,9 @@ React + Vite と `json-server` を用いた技術記事共有アプリケーシ�
 
 * フロントエンド（Vercel）：[https://techshare-five.vercel.app](https://techshare-five.vercel.app)
 
-* バックエンドAPI（Render）：[https://techshare-5nsd.onrender.com](https://www.google.com/search?q=https://techshare-5nsd.onrender.com)
+* バックエンドAPI（Render）：https://techshare-5nsd.onrender.com 
+
+（記事一覧エンドポイント例: [https://techshare-5nsd.onrender.com/articles](https://techshare-5nsd.onrender.com/articles)）
 
 * 要件定義メモ：`docs/requirements.md`
 
