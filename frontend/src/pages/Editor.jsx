@@ -78,6 +78,8 @@ export default function Editor() {
 
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [previewContent, setPreviewContent] = useState('');
+  const [isComposing, setIsComposing] = useState(false);
   const [loading, setLoading] = useState(isEditMode);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -103,8 +105,10 @@ export default function Editor() {
         }
         const data = await res.json();
         if (!ignore) {
+          const loadedContent = data.content || '';
           setTitle(data.title || '');
-          setContent(data.content || '');
+          setContent(loadedContent);
+          setPreviewContent(loadedContent);
         }
       } catch (err) {
         if (!ignore) {
@@ -122,6 +126,23 @@ export default function Editor() {
       ignore = true;
     };
   }, [id, isEditMode, user]);
+
+  const handleContentChange = (e) => {
+    const nextValue = e.target.value;
+    setContent(nextValue);
+    if (!isComposing && !e.nativeEvent?.isComposing) {
+      setPreviewContent(nextValue);
+    }
+  };
+
+  const handleCompositionStart = () => {
+    setIsComposing(true);
+  };
+
+  const handleCompositionEnd = (e) => {
+    setIsComposing(false);
+    setPreviewContent(e.target.value);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -265,7 +286,9 @@ export default function Editor() {
         <textarea
           rows={16}
           value={content}
-          onChange={(e) => setContent(e.target.value)}
+          onChange={handleContentChange}
+          onCompositionStart={handleCompositionStart}
+          onCompositionEnd={handleCompositionEnd}
           placeholder="マークダウンで本文を記述..."
           style={{
             width: '100%',
@@ -293,8 +316,8 @@ export default function Editor() {
             overflowWrap: 'anywhere',
           }}
         >
-          {content.trim() ? (
-            <ReactMarkdown components={markdownComponents}>{content}</ReactMarkdown>
+          {previewContent.trim() ? (
+            <ReactMarkdown components={markdownComponents}>{previewContent}</ReactMarkdown>
           ) : (
             <span style={{ color: '#9ca3af', fontSize: '14px' }}>プレビュー領域</span>
           )}
