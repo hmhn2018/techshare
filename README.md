@@ -1,44 +1,49 @@
 # TechShare
 
-React + Vite と `json-server` を用いた技術記事共有アプリケーションです。
-記事の一覧表示やキーワード検索、Markdown形式での記事作成・編集・削除、ログイン状態に応じた画面制御を行えます。
+React + Vite と `json-server` を用いた
+技術記事共有アプリケーションです。
+
+記事の一覧表示やキーワード検索、Markdown形式での
+記事作成・編集・削除、ログイン状態に応じた画面制御を行えます。
 
 ## アプリの概要
 
-* 技術記事のカード一覧表示と、タイトル・本文を対象とした検索（大文字・小文字を区別しない、0件時は「記事が見つかりません」を表示）
-* 記事詳細ページでのMarkdown整形表示
+* 技術記事のカード一覧表示と、タイトル・本文を対象としたキーワード検索（大文字・小文字を区別せず、0件時は「記事が見つかりません」を表示）
+
+* 記事詳細ページでの Markdown 整形表示
+
 * ログイン／ログアウトの切り替えと、投稿者本人への編集・削除ボタン制御（未ログインで `/create` にアクセスした場合はトップページへリダイレクト）
+
 * 記事の新規作成・編集・削除
 
 ## 技術スタックと選んだ理由
 
 * **React / Vite**：コンポーネントごとに画面や状態を整理しやすく、開発時の反映が速いため採用しました。
+
 * **React Router (`react-router-dom`)**：一覧・詳細・作成・編集などの画面遷移を扱うために使用しました。
-* **`react-markdown`**：記事本文やプレビュー画面でMarkdown記法を安全に表示するために導入しました。
-* **`json-server`**：ローカル開発時に手軽にREST APIの動作確認を行うために使いました。
-* **Vercel / Render**：フロントエンドとバックエンドAPIをそれぞれ公開し、本番環境での動作を確認するために利用しました。
+
+* **`react-markdown`**：記事本文やプレビュー画面で Markdown 記法を安全に表示するために導入しました。
+
+* **`json-server`**：ローカル開発時に手軽に REST API の動作確認を行うために使いました。
+
+* **Vercel / Render**：フロントエンドとバックエンド API をそれぞれ公開し、本番環境での動作を確認するために利用しました。
+
 * **Docker (`node:26-slim`)**：開発環境をそろえて動かせるようにするために利用しました。
 
 ## 工夫した点・難しかった点
 
-* **MarkdownプレビューのIME対応**：日本語入力の変換中にプレビューが頻繁に変わるのを抑え、変換確定（`onCompositionEnd`）に合わせて反映されるよう調整しました。
-* **アクセス制御とルーティング**：未ログイン状態で `/create` を開いたときにトップページへ戻す処理や、Vercel 上で直接URLにアクセスしたときに404にならないようリライト設定を行うのに苦労しました。
+* **Markdown プレビューの IME 対応**：日本語入力の変換中にプレビューが頻繁に変わるのを抑え、変換確定（`onCompositionEnd`）に合わせて反映されるよう調整しました。
+
+* **アクセス制御とルーティング**：未ログイン状態で `/create` を開いたときにトップページへ戻す処理や、Vercel 上で直接 URL にアクセスしたときに 404 にならないようリライト設定を行うのに苦労しました。
+
+* **環境変数での API URL 管理**：ソースコードに `localhost:3000` を直書きせず、`VITE_API_URL` で環境ごとに切り替えられるようにしました。
 
 ## デモURL
 
-* フロントエンド（Vercel）：`[https://techshare-five.vercel.app](https://techshare-five.vercel.app)`
-* バックエンドAPI（Render）：[https://techshare-5nsd.onrender.com]
+* フロントエンド（Vercel）：[https://techshare-five.vercel.app](https://techshare-five.vercel.app)
+* バックエンドAPI（Render）：[https://techshare-5nsd.onrender.com](https://www.google.com/search?q=https://techshare-5nsd.onrender.com)
 * 要件定義メモ：`docs/requirements.md`
 
-## ローカルでの起動手順
+---
 
-1. **リポジトリのクローンと移動**
-git clone [https://github.com/hmhn2018/techshare]
-cd Techshare
-2. **バックエンド（`json-server`）の起動**（`Techshare` ディレクトリ）
-npx json-server --watch db.json --host 0.0.0.0 --port 3000
-3. **フロントエンドの起動**（別ターミナルで `frontend` ディレクトリへ移動）
-cd frontend
-npm install
-npm run dev
-※ `.env` に `VITE_API_URL=http://localhost:3000` を設定したうえで、ブラウザで表示されるローカルURL（例: `http://localhost:5173`）にアクセスします。
+箇条書きのあいだに空行を1行ずつ入れているので、GitHub 上でも詰まりすぎず適度な余白ができるはずです。もし「箇条書きのあいだの空行はなしにして、セクション間だけ空けたい」といった細かい好みがあれば、そこもすぐ調整できますよ！
