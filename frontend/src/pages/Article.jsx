@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { useAuth } from '../contexts/AuthContext';
 
-const API_URL = import.meta.env.VITE_API_URL =import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL;
 
 const markdownComponents = {
   h1: ({ children }) => (
@@ -168,7 +168,7 @@ export default function Article() {
         {article.createdAt ? ` / 作成日: ${article.createdAt}` : ''}
       </p>
 
-      {user && (
+      {user && user.name === article.author && (
         <div style={{ display: 'flex', gap: '12px', marginBottom: '24px' }}>
           <Link
             to={`/edit/${article.id}`}
